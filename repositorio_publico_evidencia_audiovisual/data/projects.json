@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ejemplo-001",
+    "nog": "EJEMPLO - REEMPLAZAR",
+    "nombre": "Nombre del proyecto de inversión pública",
+    "entidad": "Nombre de la entidad ejecutora",
+    "ubicacion": "Municipio, departamento, Guatemala",
+    "estado": "En ejecución",
+    "avance": "No indicado",
+    "actualizacion": "AAAA-MM-DD",
+    "descripcion": "Descripción breve y objetiva del proyecto. Reemplace este registro de ejemplo con información verificada.",
+    "videos": [
+      {
+        "titulo": "Video de avance físico",
+        "fecha": "AAAA-MM-DD",
+        "url": "https://www.youtube.com/watch?v=VIDEO_ID"
+      }
+    ]
+  }
+]

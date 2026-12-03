@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Repositorio público de evidencia audiovisual de avance físico de proyectos de inversión pública.">
+  <title>Repositorio Público de Evidencia Audiovisual</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">CONSULTA PÚBLICA · INVERSIÓN PÚBLICA</div>
+      <h1>Repositorio Público de<br>Evidencia Audiovisual</h1>
+      <p class="subtitle">De avance físico de proyectos de inversión pública</p>
+      <p class="intro">Espacio independiente para consultar evidencia audiovisual de proyectos, organizada por expediente y NOG.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="search-panel" aria-label="Buscar proyectos">
+      <label for="search">Buscar por NOG, nombre del proyecto, entidad o ubicación</label>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Ej. NOG 12345678 o mejoramiento de camino">
+        <button id="clear" type="button">Limpiar</button>
+      </div>
+      <div class="result-line" id="result-count" aria-live="polite"></div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow dark">EXPEDIENTES PUBLICADOS</div>
+          <h2>Proyectos de inversión pública</h2>
+        </div>
+      </div>
+      <div id="projects" class="projects-grid"></div>
+      <div id="empty" class="empty" hidden>No se encontraron proyectos con esos criterios.</div>
+    </section>
+
+    <section class="notice">
+      <strong>Sobre este repositorio</strong>
+      <p>La información audiovisual se presenta para facilitar la consulta pública. Los datos descriptivos y el contenido de cada expediente deben verificarse con los documentos oficiales correspondientes.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Repositorio Público de Evidencia Audiovisual</span>
+      <span>Plataforma independiente de consulta pública</span>
+    </div>
+  </footer>
+
+  <dialog id="project-dialog">
+    <button class="dialog-close" id="close-dialog" aria-label="Cerrar">×</button>
+    <div id="dialog-content"></div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
