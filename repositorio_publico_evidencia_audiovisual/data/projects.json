@@ -1,18 +1,24 @@
 [
   {
-    "id": "nog-31289754",
+    "id": "001",
     "nog": "31289754",
-    "snip": "359875",
-    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
-    "entidad": "Por confirmar",
-    "ubicacion": "Caserío Los Andes, San Pablo, San Marcos, Guatemala",
+    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES SAN PABLO, SAN MARCOS",
+    "entidad": "MUNICIPALIDAD DE SAN MARCOS",
+    "ubicacion": "Municipio  de San Pablo, departamento San Marcosa",
     "estado": "En ejecución",
-    "avance": "Pendiente de actualización",
+    "avance": "No indicado",
     "actualizacion": "2026-12-04",
-    "contratista": "INNOVACIONES EN CONSTRUCCION",
-    "contrato": "012-2026",
-    "fecha_contrato": "2026-09-07",
-    "descripcion": "Proyecto de mejoramiento de infraestructura educativa. SNIP 359875.",
-    "videos": []
-  }
-]
+    "descripcion": "La escuela tendrá a su disposición un espacio apropiado, en primer lugar, para fomentar la educación y la manera de recibir
+clases, en un lugar con higiene y limpieza mismo que servirá a las niñas, de igual manera se tendrá un espacio (aulas para
+recibir clases), para realizar todo tipo de actividades educativas, que esté limpio y tenga las comodidades necesarias.
+Teniendo en cuenta que es la opción viable para atender y mitigar la problemática, dando atención a las necesidades de las
+niñas, docentes, padres de familia y vecinos del área urbana para que dispongan de una escuela y fomente la dignidad,
+igualdad y equidad para todos, que contribuya con el desarrollo integral en la etapa de nivel primario de los hijos de vecinos
+del cantón.",
+    "videos": [
+      {
+        "titulo": "Video de avance físico",
+        "fecha": "AAAA-MM-DD",
+        "url": "https://youtu.be/aBjiYT4Qpqo"
+      }
+    ]
