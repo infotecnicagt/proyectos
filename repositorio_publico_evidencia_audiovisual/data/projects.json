@@ -1,18 +1,18 @@
 [
   {
-    "id": "001",
+    "id": "nog-31289754",
     "nog": "31289754",
-    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES SAN PABLO, SAN MARCOS",
-    "entidad": "MUNICIPALIDAD DE SAN MARCOS",
-    "ubicacion": "Municipio  de San Pablo, departamento San Marcosa",
+    "snip": "359875",
+    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
+    "entidad": "Por confirmar",
+    "ubicacion": "Caserío Los Andes, San Pablo, San Marcos, Guatemala",
     "estado": "En ejecución",
-    "avance": "No indicado",
+    "avance": "Pendiente de actualización",
     "actualizacion": "2026-12-04",
-    "descripcion": "Apoyo a la infraestructura educativa.",
-    "videos": [
-      {
-        "titulo": "Video de avance físico",
-        "fecha": "AAAA-MM-DD",
-        "url": "https://youtu.be/aBjiYT4Qpqo"
-      }
-    ]
+    "contratista": "INNOVACIONES EN CONSTRUCCION",
+    "contrato": "012-2026",
+    "fecha_contrato": "2026-09-07",
+    "descripcion": "Proyecto de mejoramiento de infraestructura educativa. SNIP 359875.",
+    "videos": [https://youtu.be/aBjiYT4Qpqo]
+  }
+]
