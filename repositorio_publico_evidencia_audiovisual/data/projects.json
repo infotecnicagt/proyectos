@@ -1,18 +1,16 @@
-[
-  {
-    "id": "nog-31289754",
-    "nog": "31289754",
-    "snip": "359875",
-    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
-    "entidad": "Por confirmar",
-    "ubicacion": "Caserío Los Andes, San Pablo, San Marcos, Guatemala",
+"id": "ejemplo-001",
+    "nog": "EJEMPLO - REEMPLAZAR",
+    "nombre": "Nombre del proyecto de inversión pública",
+    "entidad": "Nombre de la entidad ejecutora",
+    "ubicacion": "Municipio, departamento, Guatemala",
     "estado": "En ejecución",
-    "avance": "Pendiente de actualización",
-    "actualizacion": "2026-12-04",
-    "contratista": "INNOVACIONES EN CONSTRUCCION",
-    "contrato": "012-2026",
-    "fecha_contrato": "2026-09-07",
-    "descripcion": "Proyecto de mejoramiento de infraestructura educativa. SNIP 359875.",
-    "videos": [https://www.youtube.com/watch?v=VIDEO_ID]
-  }
-]
+    "avance": "No indicado",
+    "actualizacion": "AAAA-MM-DD",
+    "descripcion": "Descripción breve y objetiva del proyecto. Reemplace este registro de ejemplo con información verificada.",
+    "videos": [
+      {
+        "titulo": "Video de avance físico",
+        "fecha": "AAAA-MM-DD",
+        "url": "https://www.youtube.com/watch?v=VIDEO_ID"
+      }
+    ]
