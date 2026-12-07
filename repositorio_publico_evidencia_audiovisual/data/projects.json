@@ -1,25 +1,33 @@
-[
-  {
-    "id": "nog-31289754",
-    "nog": "31289754",
-    "snip": "359875",
-    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
-    "entidad": "EMPRESA CONSTRUCTORA: INNOVACIONES EN CONSTRUCCION",
-    "ubicacion": "Caserío Los Andes, San Pablo, San Marcos, Guatemala",
-    "estado": "EN EJECUCION",
-    "avance": "Pendiente de actualización",
-    "actualizacion": "12/04/2026",
-    "contratista": "INNOVACIONES EN CONSTRUCCION",
-    "contrato": "012-2026",
-    "fecha_contrato": "2026-09-07",
-    "descripcion": "Publicación de evidencia audiovisual del avance físico de un proyecto de inversión pública. SNIP 359875.",
+{
+  "id": "nog-31289754",
+  "nog": "31289754",
+  "snip": "359875",
+  "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
+  "contratista": "INNOVACIONES EN CONSTRUCCION",
+  "contrato": "012-2026",
+  "fecha_contrato": "2026-09-07",
+  "expediente": {
+    "transmision": {
+      "estado": "inactivo",
+      "plataforma": "YouTube",
+      "url_en_vivo": ""
+    },
     "videos": [
       {
         "id": "video-001",
-        "titulo": "Evidencia audiovisual del proyecto EORM Caserío Los Andes",
+        "fecha": "2026-12-07",
+        "titulo": "Evidencia audiovisual inicial",
         "url": "https://youtu.be/aBjiYT4Qpqo",
-        "plataforma": "YouTube"
+        "tipo": "video_grabado"
+      }
+    ],
+    "bitacora": [
+      {
+        "id": "registro-001",
+        "fecha": "2026-12-07",
+        "tipo": "registro_inicial",
+        "descripcion": "Se incorpora evidencia audiovisual al expediente."
       }
     ]
   }
-]
+}
