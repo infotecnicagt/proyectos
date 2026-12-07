@@ -1,33 +1,37 @@
-{
-  "id": "nog-31289754",
-  "nog": "31289754",
-  "snip": "359875",
-  "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
-  "contratista": "INNOVACIONES EN CONSTRUCCION",
-  "contrato": "012-2026",
-  "fecha_contrato": "2026-09-07",
-  "expediente": {
-    "transmision": {
-      "estado": "inactivo",
-      "plataforma": "YouTube",
-      "url_en_vivo": ""
-    },
-    "videos": [
-      {
-        "id": "video-001",
-        "fecha": "2026-12-07",
-        "titulo": "Evidencia audiovisual inicial",
-        "url": "https://youtu.be/aBjiYT4Qpqo",
-        "tipo": "video_grabado"
-      }
-    ],
-    "bitacora": [
-      {
-        "id": "registro-001",
-        "fecha": "2026-12-07",
-        "tipo": "registro_inicial",
-        "descripcion": "Se incorpora evidencia audiovisual al expediente."
-      }
-    ]
+
+[
+  {
+    "id": "nog-31289754",
+    "nog": "31289754",
+    "snip": "359875",
+    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
+    "contratista": "INNOVACIONES EN CONSTRUCCION",
+    "contrato": "012-2026",
+    "fecha_contrato": "2026-09-07",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-07",
+          "titulo": "Evidencia audiovisual inicial",
+          "url": "https://youtu.be/aBjiYT4Qpqo",
+          "tipo": "video_grabado"
+        }
+      ],
+      "bitacora": [
+        {
+          "id": "registro-001",
+          "fecha": "2026-12-07",
+          "tipo": "registro_inicial",
+          "usuario": "Administrador Infotecnica",
+          "descripcion": "Se incorpora evidencia audiovisual al expediente."
+        }
+      ]
+    }
   }
-}
+]
