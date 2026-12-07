@@ -20,11 +20,4 @@
         "url": "https://youtu.be/aBjiYT4Qpqo",
         "tipo": "video_grabado"
       }
-    ],
-    "bitacora": [
-      {
-        "id": "registro-001",
-        "fecha": "2026-12-07",
-        "tipo": "registro_inicial",
-        "descripcion": "Se incorpora evidencia audiovisual al expediente."
-      }
+    ]
