@@ -32,5 +32,32 @@
         }
       ]
     }
+  },
+  {
+    "id": "nog-30811538",
+    "nog": "30811538",
+    "snip": "357260",
+    "nombre": "NOMBRE DEL PROYECTO PENDIENTE DE CONFIRMAR",
+    "contratista": "Constructora Americana KRCC",
+    "contrato": "13-2026",
+    "fecha_contrato": "2026-10-13",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "archivos_url": "https://files.fm/u/u4epdbg6grj4se8f",
+      "bitacora": [
+        {
+          "id": "registro-001",
+          "fecha": "2026-12-08",
+          "tipo": "registro_inicial",
+          "usuario": "Administrador Infotecnica",
+          "descripcion": "Se incorpora el proyecto al repositorio y se registra el enlace externo de documentación y evidencias."
+        }
+      ]
+    }
   }
 ]
