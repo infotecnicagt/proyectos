@@ -38,6 +38,9 @@
     "nog": "30811538",
     "snip": "357260",
     "nombre": "MEJORAMIENTO SISTEMA DE AGUA POTABE ALDEA VEGA DEL VOLCAN, SIBINAL, SAN MARCOS",
+    "entidad": "MUNICIPALIDAD DE SIBINAL",
+    "ubicacion": "MUNICIPIO DE SIBINAL, DEPARTAMENTO DE SAN MARCOS",
+    "estado": "EN EJECUCION",
     "contratista": "Constructora Americana KRCC",
     "contrato": "13-2026",
     "fecha_contrato": "2026-10-13",
@@ -47,7 +50,15 @@
         "plataforma": "YouTube",
         "url_en_vivo": ""
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-08",
+          "titulo": "Evidencia audiovisual del proyecto",
+          "url": "https://youtu.be/ele3h2aNAPU",
+          "tipo": "video_grabado"
+        }
+      ],
       "archivos_url": "https://files.fm/u/u4epdbg6grj4se8f",
       "bitacora": [
         {
@@ -55,7 +66,7 @@
           "fecha": "2026-12-08",
           "tipo": "registro_inicial",
           "usuario": "Administrador Infotecnica",
-          "descripcion": "Se incorpora el proyecto al repositorio y se registra el enlace externo de documentación y evidencias."
+          "descripcion": "Se incorpora el proyecto al repositorio y se registra su evidencia audiovisual y el enlace externo de documentación."
         }
       ]
     }
