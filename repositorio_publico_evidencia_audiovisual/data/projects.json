@@ -70,5 +70,49 @@
         }
       ]
     }
+  },
+  {
+    "id": "nog-374122",
+    "nog": "374122",
+    "nombre": "MEJORAMIENTO CAMINO RURAL CASERIO PIEDRA REDONDA, TAJUMULCO, SAN MARCOS",
+    "entidad": "Municipalidad de Tajumulco",
+    "ubicacion": "Caserío Piedra Redonda, Tajumulco, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Sin confirmar",
+    "actualizacion": "2026-12-09",
+    "contratista": "Constructora López",
+    "contrato": "Acta de adjudicación",
+    "fecha_contrato": "Pendiente",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-374447",
+    "nog": "374447",
+    "nombre": "MEJORAMIENTO INSTITUTO DIVERSIFICADO CABECERA MUNICIPAL, IXCHIGUAN, SAN MARCOS",
+    "entidad": "Municipalidad de Ixchiguán, San Marcos",
+    "ubicacion": "Cabecera municipal de Ixchiguán, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Sin confirmar",
+    "actualizacion": "2026-12-09",
+    "contratista": "Constructora López",
+    "contrato": "Acta de adjudicación",
+    "fecha_contrato": "Pendiente",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
   }
 ]
