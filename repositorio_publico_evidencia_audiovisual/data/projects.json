@@ -1,9 +1,14 @@
+
 [
   {
     "id": "nog-31289754",
     "nog": "31289754",
     "snip": "359875",
     "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
+    "entidad": "Municipalidad de San Pablo",
+    "ubicacion": "Caserío Los Andes, San Pablo, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Pendiente de actualización",
     "contratista": "INNOVACIONES EN CONSTRUCCION",
     "contrato": "012-2026",
     "fecha_contrato": "2026-09-07",
@@ -40,7 +45,7 @@
     "nombre": "MEJORAMIENTO SISTEMA DE AGUA POTABLE ALDEA VEGA DEL VOLCAN, SIBINAL, SAN MARCOS",
     "entidad": "MUNICIPALIDAD DE SIBINAL",
     "ubicacion": "MUNICIPIO DE SIBINAL, DEPARTAMENTO DE SAN MARCOS",
-    "estado": "EN EJECUCION",
+    "estado": "En ejecución",
     "contratista": "Constructora Americana KRCC",
     "contrato": "13-2026",
     "fecha_contrato": "2026-10-13",
@@ -66,15 +71,14 @@
           "fecha": "2026-12-08",
           "tipo": "registro_inicial",
           "usuario": "Administrador Infotecnica",
-          "descripcion": "Se incorpora el proyecto al repositorio y se registra su evidencia audiovisual y el enlace externo de documentación."
+          "descripcion": "Se incorpora el proyecto al repositorio."
         }
       ]
     }
   },
   {
-    "id": "nog-31857272",
-    "nog": "31857272",
-    "snip": "374122",
+    "id": "nog-374122",
+    "nog": "374122",
     "nombre": "MEJORAMIENTO CAMINO RURAL CASERIO PIEDRA REDONDA, TAJUMULCO, SAN MARCOS",
     "entidad": "Municipalidad de Tajumulco",
     "ubicacion": "Caserío Piedra Redonda, Tajumulco, San Marcos, Guatemala",
@@ -95,9 +99,8 @@
     }
   },
   {
-    "id": "nog-31777309",
-    "nog": "31777309",
-    "snip": "374447",
+    "id": "nog-374447",
+    "nog": "374447",
     "nombre": "MEJORAMIENTO INSTITUTO DIVERSIFICADO CABECERA MUNICIPAL, IXCHIGUAN, SAN MARCOS",
     "entidad": "Municipalidad de Ixchiguán, San Marcos",
     "ubicacion": "Cabecera municipal de Ixchiguán, San Marcos, Guatemala",
@@ -107,6 +110,142 @@
     "contratista": "Constructora López",
     "contrato": "Acta de adjudicación",
     "fecha_contrato": "Pendiente",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31780814",
+    "nog": "31780814",
+    "snip": "362331",
+    "nombre": "MEJORAMIENTO CAMINO RURAL SECTOR LAS ESCOBAS, ALDEA QUECA, SIPACAPA, SAN MARCOS",
+    "entidad": "Municipalidad de Sipacapa",
+    "ubicacion": "Sector Las Escobas, aldea Queca, Sipacapa, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Constructora J.L.C.",
+    "contrato": "05-2026",
+    "fecha_contrato": "2026-10-13",
+    "numero_convenio": "153-RLC-2026",
+    "fecha_convenio": "2026-08-21",
+    "fecha_inicio_plazo": "2026-10-19",
+    "fecha_fin_plazo": "2027-02-12",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3705.333125236095!2d-91.69813742512119!3d15.172692662814635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858c2fc311a15dfd%3A0x987793132a406411!2sAldea%20Quec%C3%A1%20Sipacapa%20San%20Marcos!5e1!3m2!1ses!2sgt!4v1796936685555!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31783198",
+    "nog": "31783198",
+    "snip": "373338",
+    "nombre": "MEJORAMIENTO CAMINO RURAL SALIDA A NUEVA VICTORIA, ALDEA CHUAL, SIPACAPA, SAN MARCOS",
+    "entidad": "Municipalidad de Sipacapa",
+    "ubicacion": "Aldea Chual, sector Nueva Victoria, Sipacapa, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Constructora J.L.C.",
+    "contrato": "07-2026",
+    "fecha_contrato": "2026-10-14",
+    "numero_convenio": "154-RLC-2026",
+    "fecha_convenio": "2026-08-21",
+    "fecha_inicio_plazo": "2026-10-19",
+    "fecha_fin_plazo": "2027-02-18",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3704.651178242827!2d-91.7042079251205!3d15.21152936182827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858c2ff326047c79%3A0xa8066c11a29f68f0!2sCaser%C3%ADo%20Nueva%20Victoria%20Aldea%20Chual%20Sipacapa!5e1!3m2!1ses!2sgt!4v1796936650079!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31786308",
+    "nog": "31786308",
+    "snip": "356600",
+    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA ALDEA LA ESTANCIA, SIPACAPA, SAN MARCOS",
+    "entidad": "Municipalidad de Sipacapa",
+    "ubicacion": "Aldea La Estancia, Sipacapa, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Constructora J.L.C.",
+    "contrato": "06-2026",
+    "fecha_contrato": "2026-10-14",
+    "numero_convenio": "151-RLC-2026",
+    "fecha_convenio": "2026-08-21",
+    "fecha_inicio_plazo": "2026-10-19",
+    "fecha_fin_plazo": "2027-02-18",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d118628.4854393033!2d-91.85952065913932!3d15.069309341900881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858e810000af23f1%3A0x268b1da3a6708536!2sEstancia%20sipacapa!5e1!3m2!1ses!2sgt!4v1796936606544!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31812473",
+    "nog": "31812473",
+    "snip": "374143",
+    "nombre": "MEJORAMIENTO CAMINO RURAL ALDEA TONINCHUM, TAJUMULCO, SAN MARCOS",
+    "entidad": "Municipalidad de Tajumulco",
+    "ubicacion": "Aldea Toninchum, Tajumulco, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Construper",
+    "contrato": "Adjudicado",
+    "fecha_contrato": "Pendiente",
+    "numero_convenio": "Pendiente",
+    "fecha_convenio": "Pendiente",
+    "fecha_inicio_plazo": "Pendiente",
+    "fecha_fin_plazo": "Pendiente",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3706.90569959592!2d-91.89435292512259!3d15.082762765091012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858dd437863e2fab%3A0xbcfd32bf39a62a98!2sToninchum%2C%20Tajumulco!5e1!3m2!1ses!2sgt!4v1796935965328!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31857299",
+    "nog": "31857299",
+    "snip": "375845",
+    "nombre": "MEJORAMIENTO CAMINO RURAL CASERIO ALTAR SONORA, TAJUMULCO, SAN MARCOS",
+    "entidad": "Municipalidad de Tajumulco",
+    "ubicacion": "Caserío Altar Sonora, Tajumulco, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Construper",
+    "contrato": "Adjudicado",
+    "fecha_contrato": "Pendiente",
+    "numero_convenio": "Pendiente",
+    "fecha_convenio": "Pendiente",
+    "fecha_inicio_plazo": "Pendiente",
+    "fecha_fin_plazo": "Pendiente",
+    "nog_url": "https://www.guatecompras.gt/concursos/consultaConcurso.aspx?nog=31857299&o=5",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3706.6147919653645!2d-91.87176552512234!3d15.099438164669602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858dd5007e1f8f87%3A0xb5a343a1799a9836!2sCaser%C3%ADo%20Altar%20Sonora%20Tajumulco%20San%20Marcos!5e1!3m2!1ses!2sgt!4v1796936478832!5m2!1ses!2sgt",
     "expediente": {
       "transmision": {
         "estado": "inactivo",
