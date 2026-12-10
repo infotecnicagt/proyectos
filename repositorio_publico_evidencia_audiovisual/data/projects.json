@@ -1,308 +1,259 @@
-const projectsEl = document.getElementById("projects");
-const searchEl = document.getElementById("search");
-const countEl = document.getElementById("result-count");
-const emptyEl = document.getElementById("empty");
-const dialog = document.getElementById("project-dialog");
-const dialogContent = document.getElementById("dialog-content");
 
-let projects = [];
-
-function esc(value = "") {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
-}
-
-function videoId(url = "") {
-  try {
-    const u = new URL(url);
-
-    if (u.hostname.includes("youtu.be")) {
-      return u.pathname.slice(1).split("/")[0];
-    }
-
-    if (u.hostname.includes("youtube.com")) {
-      if (u.pathname === "/watch") return u.searchParams.get("v");
-
-      const parts = u.pathname.split("/");
-      if (["embed", "shorts"].includes(parts[1])) return parts[2];
-    }
-  } catch (e) {}
-
-  return "";
-}
-
-// Genera el enlace individual de cada proyecto usando su NOG.
-function projectUrl(p) {
-  const url = new URL(window.location.href);
-  url.searchParams.set("nog", p.nog);
-  url.hash = "";
-  return url.toString();
-}
-
-function render() {
-  const q = searchEl.value.trim().toLocaleLowerCase("es");
-
-  const filtered = projects.filter(p =>
-    [p.nog, p.nombre, p.entidad, p.ubicacion, p.estado]
-      .join(" ")
-      .toLocaleLowerCase("es")
-      .includes(q)
-  );
-
-  countEl.textContent =
-    `${filtered.length} ${filtered.length === 1
-      ? "expediente encontrado"
-      : "expedientes encontrados"}`;
-
-  emptyEl.hidden = filtered.length !== 0;
-
-  projectsEl.innerHTML = filtered.map(p => `
-    <article class="project-card">
-      <span class="nog">NOG: ${esc(p.nog || "No indicado")}</span>
-
-      <h3>${esc(p.nombre)}</h3>
-
-      <p class="meta">
-        <strong>Entidad:</strong> ${esc(p.entidad || "No indicada")}
-      </p>
-
-      <p class="meta">
-        <strong>Ubicación:</strong> ${esc(p.ubicacion || "No indicada")}
-      </p>
-
-      <p class="meta">
-        <strong>Estado:</strong> ${esc(p.estado || "No indicado")}
-      </p>
-
-      <div class="card-bottom">
-        <button class="view-btn" data-id="${esc(p.id)}">
-          Consultar expediente
-        </button>
-
-        <a class="view-btn" href="${esc(projectUrl(p))}">
-          Enlace público
-        </a>
-      </div>
-    </article>
-  `).join("");
-
-  projectsEl.querySelectorAll("button[data-id]").forEach(b => {
-    b.addEventListener("click", () => showProject(b.dataset.id));
-  });
-}
-
-function showProject(id) {
-  const p = projects.find(x => x.id === id);
-  if (!p) return;
-
-  const expediente = p.expediente || {};
-  const videosData = expediente.videos || p.videos || [];
-
-  const videos = videosData.map(v => {
-    const video = videoId(v.url);
-
-    return `
-      <div class="video-item">
-        <h4>${esc(v.titulo || "Evidencia audiovisual")}</h4>
-
-        ${video
-          ? `<iframe class="video-frame"
-              src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}"
-              title="${esc(v.titulo || "Video del proyecto")}"
-              loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allowfullscreen></iframe>`
-          : `<div class="no-video">
-              No hay un enlace de YouTube válido para este video.
-            </div>`
+[
+  {
+    "id": "nog-31289754",
+    "nog": "31289754",
+    "snip": "359875",
+    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA EORM CASERIO LOS ANDES, SAN PABLO, SAN MARCOS",
+    "entidad": "Municipalidad de San Pablo",
+    "ubicacion": "Caserío Los Andes, San Pablo, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Pendiente de actualización",
+    "contratista": "INNOVACIONES EN CONSTRUCCION",
+    "contrato": "012-2026",
+    "fecha_contrato": "2026-09-07",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-07",
+          "titulo": "Evidencia audiovisual inicial",
+          "url": "https://youtu.be/aBjiYT4Qpqo",
+          "tipo": "video_grabado"
         }
-
-        ${v.fecha
-          ? `<p class="meta">Fecha de grabación: ${esc(v.fecha)}</p>`
-          : ""}
-      </div>
-    `;
-  }).join("");
-
-  const enlace = projectUrl(p);
-
-  dialogContent.innerHTML = `
-    <h2 class="dialog-title">${esc(p.nombre)}</h2>
-
-    <div class="detail-grid">
-      <div class="detail">
-        <small>NOG</small>${esc(p.nog || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>SNIP</small>${esc(p.snip || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>Entidad</small>${esc(p.entidad || "No indicada")}
-      </div>
-
-      <div class="detail">
-        <small>Ubicación</small>${esc(p.ubicacion || "No indicada")}
-      </div>
-
-      <div class="detail">
-        <small>Estado</small>${esc(p.estado || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>Avance físico reportado</small>${esc(p.avance || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>Contratista</small>${esc(p.contratista || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>Contrato</small>${esc(p.contrato || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>Fecha de contrato</small>${esc(p.fecha_contrato || "No indicada")}
-      </div>
-
-      <div class="detail">
-        <small>Convenio</small>${esc(p.numero_convenio || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>Inicio del plazo</small>${esc(p.fecha_inicio_plazo || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>Fin del plazo</small>${esc(p.fecha_fin_plazo || "No indicado")}
-      </div>
-
-      <div class="detail">
-        <small>Última actualización</small>${esc(p.actualizacion || "No indicada")}
-      </div>
-    </div>
-
-    ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ""}
-
-    <h3>Registro de evidencia audiovisual</h3>
-
-    <div class="video-list">
-      ${videos || '<div class="no-video">Este expediente todavía no tiene videos publicados.</div>'}
-    </div>
-
-    ${expediente.transmision?.url_en_vivo
-      ? `<p><a href="${esc(expediente.transmision.url_en_vivo)}"
-          target="_blank" rel="noopener">Consultar transmisión en vivo</a></p>`
-      : ""}
-
-    ${p.documento
-      ? `<p class="meta">
-          Documento relacionado:
-          <a href="${esc(p.documento)}" target="_blank" rel="noopener">
-            Consultar documento
-          </a>
-        </p>`
-      : ""}
-
-    ${expediente.archivos_url
-      ? `<p class="meta">
-          <a href="${esc(expediente.archivos_url)}"
-             target="_blank" rel="noopener">
-            Consultar archivos del expediente
-          </a>
-        </p>`
-      : ""}
-
-    <div class="public-link">
-      <h3>Enlace público de este expediente</h3>
-      <input id="project-public-url" type="text"
-        value="${esc(enlace)}" readonly>
-      <button type="button" id="copy-project-link">
-        Copiar enlace público
-      </button>
-    </div>
-  `;
-
-  // Actualiza la dirección del navegador con el NOG.
-  const url = new URL(window.location.href);
-  url.searchParams.set("nog", p.nog);
-  window.history.replaceState({}, "", url);
-
-  dialog.showModal();
-
-  document.getElementById("copy-project-link")
-    .addEventListener("click", async () => {
-      const input = document.getElementById("project-public-url");
-
-      try {
-        await navigator.clipboard.writeText(input.value);
-        document.getElementById("copy-project-link").textContent = "Enlace copiado";
-      } catch (e) {
-        input.select();
-        document.execCommand("copy");
-        document.getElementById("copy-project-link").textContent = "Copiar enlace";
-      }
-    });
-}
-
-function closeProject() {
-  dialog.close();
-
-  const url = new URL(window.location.href);
-  url.searchParams.delete("nog");
-  window.history.replaceState({}, "", url);
-}
-
-document.getElementById("close-dialog")
-  .addEventListener("click", closeProject);
-
-dialog.addEventListener("click", e => {
-  if (e.target === dialog) closeProject();
-});
-
-searchEl.addEventListener("input", render);
-
-document.getElementById("clear").addEventListener("click", () => {
-  searchEl.value = "";
-  render();
-  searchEl.focus();
-});
-
-// Carga el catálogo y abre automáticamente el expediente solicitado.
-fetch("data/projects.json")
-  .then(r => {
-    if (!r.ok) throw new Error("No se pudo cargar el catálogo");
-    return r.json();
-  })
-  .then(data => {
-    projects = data;
-    render();
-
-    const params = new URLSearchParams(window.location.search);
-    const requestedNog = params.get("nog");
-
-    if (requestedNog) {
-      const found = projects.find(
-        p => String(p.nog) === requestedNog
-      );
-
-      if (found) {
-        showProject(found.id);
-      } else {
-        countEl.textContent = "No se encontró el expediente solicitado.";
-      }
+      ],
+      "bitacora": [
+        {
+          "id": "registro-001",
+          "fecha": "2026-12-07",
+          "tipo": "registro_inicial",
+          "usuario": "Administrador Infotecnica",
+          "descripcion": "Se incorpora evidencia audiovisual al expediente."
+        }
+      ]
     }
-  })
-  .catch(() => {
-    countEl.textContent = "No fue posible cargar el catálogo de proyectos.";
-    emptyEl.hidden = false;
-    emptyEl.textContent =
-      "Verifique que el archivo data/projects.json esté publicado junto con el sitio.";
-  });
+  },
+  {
+    "id": "nog-30811538",
+    "nog": "30811538",
+    "snip": "357260",
+    "nombre": "MEJORAMIENTO SISTEMA DE AGUA POTABLE ALDEA VEGA DEL VOLCAN, SIBINAL, SAN MARCOS",
+    "entidad": "MUNICIPALIDAD DE SIBINAL",
+    "ubicacion": "MUNICIPIO DE SIBINAL, DEPARTAMENTO DE SAN MARCOS",
+    "estado": "En ejecución",
+    "contratista": "Constructora Americana KRCC",
+    "contrato": "13-2026",
+    "fecha_contrato": "2026-10-13",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-08",
+          "titulo": "Evidencia audiovisual del proyecto",
+          "url": "https://youtu.be/ele3h2aNAPU",
+          "tipo": "video_grabado"
+        }
+      ],
+      "archivos_url": "https://files.fm/u/u4epdbg6grj4se8f",
+      "bitacora": [
+        {
+          "id": "registro-001",
+          "fecha": "2026-12-08",
+          "tipo": "registro_inicial",
+          "usuario": "Administrador Infotecnica",
+          "descripcion": "Se incorpora el proyecto al repositorio."
+        }
+      ]
+    }
+  },
+  {
+    "id": "nog-374122",
+    "nog": "374122",
+    "nombre": "MEJORAMIENTO CAMINO RURAL CASERIO PIEDRA REDONDA, TAJUMULCO, SAN MARCOS",
+    "entidad": "Municipalidad de Tajumulco",
+    "ubicacion": "Caserío Piedra Redonda, Tajumulco, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Sin confirmar",
+    "actualizacion": "2026-12-09",
+    "contratista": "Constructora López",
+    "contrato": "Acta de adjudicación",
+    "fecha_contrato": "Pendiente",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-374447",
+    "nog": "374447",
+    "nombre": "MEJORAMIENTO INSTITUTO DIVERSIFICADO CABECERA MUNICIPAL, IXCHIGUAN, SAN MARCOS",
+    "entidad": "Municipalidad de Ixchiguán, San Marcos",
+    "ubicacion": "Cabecera municipal de Ixchiguán, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Sin confirmar",
+    "actualizacion": "2026-12-09",
+    "contratista": "Constructora López",
+    "contrato": "Acta de adjudicación",
+    "fecha_contrato": "Pendiente",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31780814",
+    "nog": "31780814",
+    "snip": "362331",
+    "nombre": "MEJORAMIENTO CAMINO RURAL SECTOR LAS ESCOBAS, ALDEA QUECA, SIPACAPA, SAN MARCOS",
+    "entidad": "Municipalidad de Sipacapa",
+    "ubicacion": "Sector Las Escobas, aldea Queca, Sipacapa, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Constructora J.L.C.",
+    "contrato": "05-2026",
+    "fecha_contrato": "2026-10-13",
+    "numero_convenio": "153-RLC-2026",
+    "fecha_convenio": "2026-08-21",
+    "fecha_inicio_plazo": "2026-10-19",
+    "fecha_fin_plazo": "2027-02-12",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3705.333125236095!2d-91.69813742512119!3d15.172692662814635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858c2fc311a15dfd%3A0x987793132a406411!2sAldea%20Quec%C3%A1%20Sipacapa%20San%20Marcos!5e1!3m2!1ses!2sgt!4v1796936685555!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31783198",
+    "nog": "31783198",
+    "snip": "373338",
+    "nombre": "MEJORAMIENTO CAMINO RURAL SALIDA A NUEVA VICTORIA, ALDEA CHUAL, SIPACAPA, SAN MARCOS",
+    "entidad": "Municipalidad de Sipacapa",
+    "ubicacion": "Aldea Chual, sector Nueva Victoria, Sipacapa, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Constructora J.L.C.",
+    "contrato": "07-2026",
+    "fecha_contrato": "2026-10-14",
+    "numero_convenio": "154-RLC-2026",
+    "fecha_convenio": "2026-08-21",
+    "fecha_inicio_plazo": "2026-10-19",
+    "fecha_fin_plazo": "2027-02-18",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3704.651178242827!2d-91.7042079251205!3d15.21152936182827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858c2ff326047c79%3A0xa8066c11a29f68f0!2sCaser%C3%ADo%20Nueva%20Victoria%20Aldea%20Chual%20Sipacapa!5e1!3m2!1ses!2sgt!4v1796936650079!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31786308",
+    "nog": "31786308",
+    "snip": "356600",
+    "nombre": "MEJORAMIENTO ESCUELA PRIMARIA ALDEA LA ESTANCIA, SIPACAPA, SAN MARCOS",
+    "entidad": "Municipalidad de Sipacapa",
+    "ubicacion": "Aldea La Estancia, Sipacapa, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Constructora J.L.C.",
+    "contrato": "06-2026",
+    "fecha_contrato": "2026-10-14",
+    "numero_convenio": "151-RLC-2026",
+    "fecha_convenio": "2026-08-21",
+    "fecha_inicio_plazo": "2026-10-19",
+    "fecha_fin_plazo": "2027-02-18",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d118628.4854393033!2d-91.85952065913932!3d15.069309341900881!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858e810000af23f1%3A0x268b1da3a6708536!2sEstancia%20sipacapa!5e1!3m2!1ses!2sgt!4v1796936606544!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31812473",
+    "nog": "31812473",
+    "snip": "374143",
+    "nombre": "MEJORAMIENTO CAMINO RURAL ALDEA TONINCHUM, TAJUMULCO, SAN MARCOS",
+    "entidad": "Municipalidad de Tajumulco",
+    "ubicacion": "Aldea Toninchum, Tajumulco, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Construper",
+    "contrato": "Adjudicado",
+    "fecha_contrato": "Pendiente",
+    "numero_convenio": "Pendiente",
+    "fecha_convenio": "Pendiente",
+    "fecha_inicio_plazo": "Pendiente",
+    "fecha_fin_plazo": "Pendiente",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3706.90569959592!2d-91.89435292512259!3d15.082762765091012!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858dd437863e2fab%3A0xbcfd32bf39a62a98!2sToninchum%2C%20Tajumulco!5e1!3m2!1ses!2sgt!4v1796935965328!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  },
+  {
+    "id": "nog-31857299",
+    "nog": "31857299",
+    "snip": "375845",
+    "nombre": "MEJORAMIENTO CAMINO RURAL CASERIO ALTAR SONORA, TAJUMULCO, SAN MARCOS",
+    "entidad": "Municipalidad de Tajumulco",
+    "ubicacion": "Caserío Altar Sonora, Tajumulco, San Marcos, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "contratista": "Construper",
+    "contrato": "Adjudicado",
+    "fecha_contrato": "Pendiente",
+    "numero_convenio": "Pendiente",
+    "fecha_convenio": "Pendiente",
+    "fecha_inicio_plazo": "Pendiente",
+    "fecha_fin_plazo": "Pendiente",
+    "nog_url": "https://www.guatecompras.gt/concursos/consultaConcurso.aspx?nog=31857299&o=5",
+    "georreferencia": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3706.6147919653645!2d-91.87176552512234!3d15.099438164669602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x858dd5007e1f8f87%3A0xb5a343a1799a9836!2sCaser%C3%ADo%20Altar%20Sonora%20Tajumulco%20San%20Marcos!5e1!3m2!1ses!2sgt!4v1796936478832!5m2!1ses!2sgt",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  }
+]
