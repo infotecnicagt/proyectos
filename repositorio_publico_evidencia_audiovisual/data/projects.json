@@ -1,4 +1,3 @@
-
 const projectsEl = document.getElementById("projects");
 const searchEl = document.getElementById("search");
 const countEl = document.getElementById("result-count");
