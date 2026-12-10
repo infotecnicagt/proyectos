@@ -10,78 +10,84 @@ let projects = [];
 
 function esc(value = "") {
   return String(value).replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   }[c]));
-}
-
-function safeUrl(value = "") {
-  try {
-    const u = new URL(value);
-    return ["https:", "http:"].includes(u.protocol) ? u.href : "";
-  } catch {
-    return "";
-  }
 }
 
 function videoId(url = "") {
   try {
     const u = new URL(url);
-    if (u.hostname.includes("youtu.be"))
+
+    if (u.hostname.includes("youtu.be")) {
       return u.pathname.slice(1).split("/")[0];
+    }
 
     if (u.hostname.includes("youtube.com")) {
       if (u.pathname === "/watch") return u.searchParams.get("v");
+
       const parts = u.pathname.split("/");
       if (["embed", "shorts"].includes(parts[1])) return parts[2];
     }
   } catch (e) {}
+
   return "";
 }
 
-// Compatible con las dos estructuras de expedientes
-function getVideos(p) {
-  const exp = p.expediente || {};
-  return exp.videos?.length ? exp.videos : (p.videos || []);
-}
-
-function getTransmission(p) {
-  return p.expediente?.transmision || p.transmision || {
-    estado: "inactivo",
-    plataforma: "YouTube",
-    url_en_vivo: ""
-  };
-}
-
-function getBitacora(p) {
-  return p.expediente?.bitacora || p.bitacora || [];
+// Genera el enlace individual de cada proyecto usando su NOG.
+function projectUrl(p) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("nog", p.nog);
+  url.hash = "";
+  return url.toString();
 }
 
 function render() {
   const q = searchEl.value.trim().toLocaleLowerCase("es");
 
-  const filtered = projects.filter(p => [
-    p.nog, p.snip, p.nombre, p.entidad,
-    p.ubicacion, p.estado, p.contratista, p.contrato
-  ].join(" ").toLocaleLowerCase("es").includes(q));
+  const filtered = projects.filter(p =>
+    [p.nog, p.nombre, p.entidad, p.ubicacion, p.estado]
+      .join(" ")
+      .toLocaleLowerCase("es")
+      .includes(q)
+  );
 
   countEl.textContent =
-    `${filtered.length} ${filtered.length === 1 ?
-    "expediente encontrado" : "expedientes encontrados"}`;
+    `${filtered.length} ${filtered.length === 1
+      ? "expediente encontrado"
+      : "expedientes encontrados"}`;
 
   emptyEl.hidden = filtered.length !== 0;
 
   projectsEl.innerHTML = filtered.map(p => `
     <article class="project-card">
       <span class="nog">NOG: ${esc(p.nog || "No indicado")}</span>
+
       <h3>${esc(p.nombre)}</h3>
-      <p class="meta"><strong>Entidad:</strong> ${esc(p.entidad || "No indicada")}</p>
-      <p class="meta"><strong>Ubicación:</strong> ${esc(p.ubicacion || "No indicada")}</p>
-      <p class="meta"><strong>Estado:</strong> ${esc(p.estado || "No indicado")}</p>
+
+      <p class="meta">
+        <strong>Entidad:</strong> ${esc(p.entidad || "No indicada")}
+      </p>
+
+      <p class="meta">
+        <strong>Ubicación:</strong> ${esc(p.ubicacion || "No indicada")}
+      </p>
+
+      <p class="meta">
+        <strong>Estado:</strong> ${esc(p.estado || "No indicado")}
+      </p>
+
       <div class="card-bottom">
         <button class="view-btn" data-id="${esc(p.id)}">
           Consultar expediente
         </button>
+
+        <a class="view-btn" href="${esc(projectUrl(p))}">
+          Enlace público
+        </a>
       </div>
     </article>
   `).join("");
@@ -95,117 +101,171 @@ function showProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
 
-  const videos = getVideos(p);
-  const bitacora = getBitacora(p);
-  const transmision = getTransmission(p);
+  const expediente = p.expediente || {};
+  const videosData = expediente.videos || p.videos || [];
 
-  const videoHTML = videos.map(v => {
-    const vid = videoId(v.url);
-    const link = safeUrl(v.url);
+  const videos = videosData.map(v => {
+    const video = videoId(v.url);
 
     return `
       <div class="video-item">
         <h4>${esc(v.titulo || "Evidencia audiovisual")}</h4>
-        <p class="meta">
-          Fecha: ${esc(v.fecha || "No indicada")}
-          · Tipo: ${esc(v.tipo || v.plataforma || "Video")}
-        </p>
 
-        ${vid ? `
-          <iframe class="video-frame"
-            src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}"
-            title="${esc(v.titulo || "Video del proyecto")}"
-            loading="lazy"
-            allowfullscreen>
-          </iframe>
-        ` : `
-          <div class="no-video">
-            No hay un enlace de YouTube válido para este video.
-          </div>
-        `}
+        ${video
+          ? `<iframe class="video-frame"
+              src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video)}"
+              title="${esc(v.titulo || "Video del proyecto")}"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>`
+          : `<div class="no-video">
+              No hay un enlace de YouTube válido para este video.
+            </div>`
+        }
 
-        ${link ? `
-          <p><a href="${esc(link)}" target="_blank" rel="noopener">
-            Abrir video original
-          </a></p>
-        ` : ""}
+        ${v.fecha
+          ? `<p class="meta">Fecha de grabación: ${esc(v.fecha)}</p>`
+          : ""}
       </div>
     `;
   }).join("");
 
-  const bitacoraHTML = bitacora.map(b => `
-    <div class="video-item">
-      <h4>${esc(b.tipo || "Registro")}</h4>
-      <p class="meta">${esc(b.fecha || "Fecha no indicada")}</p>
-      <p>${esc(b.descripcion || "")}</p>
-    </div>
-  `).join("");
-
-  const liveURL = safeUrl(transmision.url_en_vivo);
-  const liveActive = String(transmision.estado).toLowerCase() === "activo";
+  const enlace = projectUrl(p);
 
   dialogContent.innerHTML = `
     <h2 class="dialog-title">${esc(p.nombre)}</h2>
 
-    <h3>1. Información general del proyecto</h3>
-
     <div class="detail-grid">
-      <div class="detail"><small>NOG</small>${esc(p.nog || "No indicado")}</div>
-      <div class="detail"><small>SNIP</small>${esc(p.snip || "No indicado")}</div>
-      <div class="detail"><small>Entidad</small>${esc(p.entidad || "No indicada")}</div>
-      <div class="detail"><small>Ubicación</small>${esc(p.ubicacion || "No indicada")}</div>
-      <div class="detail"><small>Estado</small>${esc(p.estado || "No indicado")}</div>
-      <div class="detail"><small>Avance físico</small>${esc(p.avance || "No indicado")}</div>
-      <div class="detail"><small>Última actualización</small>${esc(p.actualizacion || "No indicada")}</div>
+      <div class="detail">
+        <small>NOG</small>${esc(p.nog || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>SNIP</small>${esc(p.snip || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>Entidad</small>${esc(p.entidad || "No indicada")}
+      </div>
+
+      <div class="detail">
+        <small>Ubicación</small>${esc(p.ubicacion || "No indicada")}
+      </div>
+
+      <div class="detail">
+        <small>Estado</small>${esc(p.estado || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>Avance físico reportado</small>${esc(p.avance || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>Contratista</small>${esc(p.contratista || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>Contrato</small>${esc(p.contrato || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>Fecha de contrato</small>${esc(p.fecha_contrato || "No indicada")}
+      </div>
+
+      <div class="detail">
+        <small>Convenio</small>${esc(p.numero_convenio || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>Inicio del plazo</small>${esc(p.fecha_inicio_plazo || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>Fin del plazo</small>${esc(p.fecha_fin_plazo || "No indicado")}
+      </div>
+
+      <div class="detail">
+        <small>Última actualización</small>${esc(p.actualizacion || "No indicada")}
+      </div>
     </div>
 
-    <h3>2. Información contractual</h3>
+    ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ""}
 
-    <div class="detail-grid">
-      <div class="detail"><small>Contratista</small>${esc(p.contratista || "No indicado")}</div>
-      <div class="detail"><small>Número de contrato</small>${esc(p.contrato || "No indicado")}</div>
-      <div class="detail"><small>Fecha de contrato</small>${esc(p.fecha_contrato || "No indicada")}</div>
-    </div>
+    <h3>Registro de evidencia audiovisual</h3>
 
-    ${p.descripcion ? `<h3>Descripción</h3><p>${esc(p.descripcion)}</p>` : ""}
-
-    <h3>3. Expediente audiovisual</h3>
     <div class="video-list">
-      ${videoHTML || '<div class="no-video">Todavía no existen videos registrados.</div>'}
+      ${videos || '<div class="no-video">Este expediente todavía no tiene videos publicados.</div>'}
     </div>
 
-    <h3>4. Bitácora del expediente</h3>
-    <div class="video-list">
-      ${bitacoraHTML || '<div class="no-video">Todavía no existen registros en la bitácora.</div>'}
-    </div>
+    ${expediente.transmision?.url_en_vivo
+      ? `<p><a href="${esc(expediente.transmision.url_en_vivo)}"
+          target="_blank" rel="noopener">Consultar transmisión en vivo</a></p>`
+      : ""}
 
-    <h3>5. Transmisión en vivo</h3>
-    <div class="video-item">
-      <p><strong>Plataforma:</strong> ${esc(transmision.plataforma || "YouTube")}</p>
-      <p><strong>Estado:</strong> ${liveActive ? "ACTIVA" : "INACTIVA"}</p>
-      ${liveActive && liveURL ? `
-        <p><a href="${esc(liveURL)}" target="_blank" rel="noopener">
-          Ver transmisión en vivo
-        </a></p>
-      ` : '<p class="meta">No hay transmisión en vivo disponible.</p>'}
-    </div>
+    ${p.documento
+      ? `<p class="meta">
+          Documento relacionado:
+          <a href="${esc(p.documento)}" target="_blank" rel="noopener">
+            Consultar documento
+          </a>
+        </p>`
+      : ""}
 
-    ${p.documento && safeUrl(p.documento) ? `
-      <h3>6. Documentación relacionada</h3>
-      <a href="${esc(safeUrl(p.documento))}" target="_blank" rel="noopener">
-        Consultar documento
-      </a>
-    ` : ""}
+    ${expediente.archivos_url
+      ? `<p class="meta">
+          <a href="${esc(expediente.archivos_url)}"
+             target="_blank" rel="noopener">
+            Consultar archivos del expediente
+          </a>
+        </p>`
+      : ""}
+
+    <div class="public-link">
+      <h3>Enlace público de este expediente</h3>
+      <input id="project-public-url" type="text"
+        value="${esc(enlace)}" readonly>
+      <button type="button" id="copy-project-link">
+        Copiar enlace público
+      </button>
+    </div>
   `;
 
+  // Actualiza la dirección del navegador con el NOG.
+  const url = new URL(window.location.href);
+  url.searchParams.set("nog", p.nog);
+  window.history.replaceState({}, "", url);
+
   dialog.showModal();
+
+  document.getElementById("copy-project-link")
+    .addEventListener("click", async () => {
+      const input = document.getElementById("project-public-url");
+
+      try {
+        await navigator.clipboard.writeText(input.value);
+        document.getElementById("copy-project-link").textContent = "Enlace copiado";
+      } catch (e) {
+        input.select();
+        document.execCommand("copy");
+        document.getElementById("copy-project-link").textContent = "Copiar enlace";
+      }
+    });
+}
+
+function closeProject() {
+  dialog.close();
+
+  const url = new URL(window.location.href);
+  url.searchParams.delete("nog");
+  window.history.replaceState({}, "", url);
 }
 
 document.getElementById("close-dialog")
-  .addEventListener("click", () => dialog.close());
+  .addEventListener("click", closeProject);
 
 dialog.addEventListener("click", e => {
-  if (e.target === dialog) dialog.close();
+  if (e.target === dialog) closeProject();
 });
 
 searchEl.addEventListener("input", render);
@@ -216,37 +276,34 @@ document.getElementById("clear").addEventListener("click", () => {
   searchEl.focus();
 });
 
-// Busca el catálogo en varias ubicaciones posibles
-async function loadProjects() {
-  const paths = [
-    "data/proyectos.json",
-    "proyectos.json",
-    "data/projects.json"
-  ];
+// Carga el catálogo y abre automáticamente el expediente solicitado.
+fetch("data/projects.json")
+  .then(r => {
+    if (!r.ok) throw new Error("No se pudo cargar el catálogo");
+    return r.json();
+  })
+  .then(data => {
+    projects = data;
+    render();
 
-  for (const path of paths) {
-    try {
-      const response = await fetch(path);
-      if (!response.ok) continue;
+    const params = new URLSearchParams(window.location.search);
+    const requestedNog = params.get("nog");
 
-      const data = await response.json();
+    if (requestedNog) {
+      const found = projects.find(
+        p => String(p.nog) === requestedNog
+      );
 
-      if (!Array.isArray(data)) {
-        throw new Error("El catálogo debe ser una lista de proyectos.");
+      if (found) {
+        showProject(found.id);
+      } else {
+        countEl.textContent = "No se encontró el expediente solicitado.";
       }
-
-      projects = data;
-      render();
-      return;
-    } catch (error) {
-      console.warn("No se pudo cargar:", path, error);
     }
-  }
-
-  countEl.textContent = "No fue posible cargar el catálogo.";
-  emptyEl.hidden = false;
-  emptyEl.textContent =
-    "Verifique el nombre y la ubicación de proyectos.json.";
-}
-
-loadProjects();
+  })
+  .catch(() => {
+    countEl.textContent = "No fue posible cargar el catálogo de proyectos.";
+    emptyEl.hidden = false;
+    emptyEl.textContent =
+      "Verifique que el archivo data/projects.json esté publicado junto con el sitio.";
+  });
