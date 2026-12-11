@@ -69,7 +69,6 @@
           "id": "registro-001",
           "fecha": "2026-12-08",
           "tipo": "registro_inicial",
-          "usuario": "Administrador Infotecnica",
           "descripcion": "Se incorpora el proyecto al repositorio."
         }
       ]
