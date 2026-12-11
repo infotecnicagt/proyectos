@@ -210,7 +210,7 @@ function showProject(id) {
       </div>
 
       <div class="detail">
-        <small>Última actualización</small>${esc(p.actualizacion || "No indicada")}
+        <small>Última actualización</small>${esc(p.actualizacion || "11-12-2026")}
       </div>
     </div>
 
