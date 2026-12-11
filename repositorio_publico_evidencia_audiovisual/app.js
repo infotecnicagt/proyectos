@@ -98,6 +98,8 @@ function showProject(id) {
   if (!p) return;
 
   const expediente = p.expediente || {};
+
+  // Obtiene los videos del proyecto.
   const videosData = expediente.videos || p.videos || [];
 
   const videos = videosData.map(v => {
@@ -126,6 +128,32 @@ function showProject(id) {
       </div>
     `;
   }).join("");
+
+  // Obtiene la bitácora del proyecto.
+  const bitacoraData = expediente.bitacora || p.bitacora || [];
+
+  const bitacora = bitacoraData.map(registro => `
+    <div class="detail">
+      <small>${esc(registro.fecha || "Sin fecha")}</small>
+
+      <strong>${esc(registro.tipo || "Registro")}</strong>
+
+      <p>${esc(registro.descripcion || "Sin descripción")}</p>
+
+      <p class="meta">
+        Usuario: ${esc(registro.usuario || "No indicado")}
+      </p>
+
+      ${registro.youtube_url
+        ? `<p>
+            <a href="${esc(registro.youtube_url)}"
+               target="_blank" rel="noopener">
+              Consultar video de YouTube
+            </a>
+          </p>`
+        : ""}
+    </div>
+  `).join("");
 
   const enlace = projectUrl(p);
 
@@ -188,6 +216,12 @@ function showProject(id) {
 
     ${p.descripcion ? `<p>${esc(p.descripcion)}</p>` : ""}
 
+    <h3>Bitácora del proyecto</h3>
+
+    <div class="bitacora-list">
+      ${bitacora || '<p class="no-video">No hay registros en la bitácora.</p>'}
+    </div>
+
     <h3>Registro de evidencia audiovisual</h3>
 
     <div class="video-list">
@@ -195,8 +229,12 @@ function showProject(id) {
     </div>
 
     ${expediente.transmision?.url_en_vivo
-      ? `<p><a href="${esc(expediente.transmision.url_en_vivo)}"
-          target="_blank" rel="noopener">Consultar transmisión en vivo</a></p>`
+      ? `<p>
+          <a href="${esc(expediente.transmision.url_en_vivo)}"
+             target="_blank" rel="noopener">
+            Consultar transmisión en vivo
+          </a>
+        </p>`
       : ""}
 
     ${p.documento
@@ -219,8 +257,12 @@ function showProject(id) {
 
     <div class="public-link">
       <h3>Enlace público de este expediente</h3>
-      <input id="project-public-url" type="text"
-        value="${esc(enlace)}" readonly>
+
+      <input id="project-public-url"
+        type="text"
+        value="${esc(enlace)}"
+        readonly>
+
       <button type="button" id="copy-project-link">
         Copiar enlace público
       </button>
@@ -244,8 +286,8 @@ function showProject(id) {
         button.textContent = "Enlace copiado";
       } catch (e) {
         input.select();
-        document.execCommand("copy");
-        button.textContent = "Enlace copiado";
+        const copied = document.execCommand("copy");
+        button.textContent = copied ? "Enlace copiado" : "Copie el enlace manualmente";
       }
     });
 }
