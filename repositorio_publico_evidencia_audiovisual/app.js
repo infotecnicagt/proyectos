@@ -84,10 +84,6 @@ function render() {
         <button class="view-btn" data-id="${esc(p.id)}">
           Consultar expediente
         </button>
-
-        <a class="view-btn" href="${esc(projectUrl(p))}">
-          Enlace público
-        </a>
       </div>
     </article>
   `).join("");
@@ -241,14 +237,15 @@ function showProject(id) {
   document.getElementById("copy-project-link")
     .addEventListener("click", async () => {
       const input = document.getElementById("project-public-url");
+      const button = document.getElementById("copy-project-link");
 
       try {
         await navigator.clipboard.writeText(input.value);
-        document.getElementById("copy-project-link").textContent = "Enlace copiado";
+        button.textContent = "Enlace copiado";
       } catch (e) {
         input.select();
         document.execCommand("copy");
-        document.getElementById("copy-project-link").textContent = "Copiar enlace";
+        button.textContent = "Enlace copiado";
       }
     });
 }
