@@ -1,3 +1,4 @@
+
 [
   {
     "id": "nog-31289754",
@@ -29,10 +30,10 @@
       "bitacora": [
         {
           "id": "registro-001",
-    "fecha": "2026-12-07",
-    "tipo": "registro_inicial",
-    "descripcion": "Se incorpora evidencia audiovisual al expediente.",
-    "youtube_url": "https://www.youtube.com/watch?v=aBjiYT4Qpqo"
+          "fecha": "2026-12-07",
+          "tipo": "registro_inicial",
+          "descripcion": "Se incorpora evidencia audiovisual al expediente.",
+          "youtube_url": "https://www.youtube.com/watch?v=aBjiYT4Qpqo"
         }
       ]
     }
@@ -60,6 +61,13 @@
           "fecha": "2026-12-08",
           "titulo": "Evidencia audiovisual del proyecto",
           "url": "https://youtu.be/ele3h2aNAPU",
+          "tipo": "video_grabado"
+        },
+        {
+          "id": "video-002",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
           "tipo": "video_grabado"
         }
       ],
@@ -92,7 +100,15 @@
         "plataforma": "YouTube",
         "url_en_vivo": ""
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "tipo": "video_grabado"
+        }
+      ],
       "bitacora": []
     }
   },
@@ -114,7 +130,15 @@
         "plataforma": "YouTube",
         "url_en_vivo": ""
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "tipo": "video_grabado"
+        }
+      ],
       "bitacora": []
     }
   },
@@ -141,7 +165,15 @@
         "plataforma": "YouTube",
         "url_en_vivo": ""
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "tipo": "video_grabado"
+        }
+      ],
       "bitacora": []
     }
   },
@@ -168,7 +200,15 @@
         "plataforma": "YouTube",
         "url_en_vivo": ""
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "tipo": "video_grabado"
+        }
+      ],
       "bitacora": []
     }
   },
@@ -193,9 +233,17 @@
       "transmision": {
         "estado": "inactivo",
         "plataforma": "YouTube",
-        "url_en_vivo": "https://youtu.be/tFNYRgtU9C0"
+        "url_en_vivo": ""
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "tipo": "video_grabado"
+        }
+      ],
       "bitacora": []
     }
   },
@@ -222,7 +270,15 @@
         "plataforma": "YouTube",
         "url_en_vivo": ""
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "tipo": "video_grabado"
+        }
+      ],
       "bitacora": []
     }
   },
@@ -250,7 +306,15 @@
         "plataforma": "YouTube",
         "url_en_vivo": ""
       },
-      "videos": [],
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "tipo": "video_grabado"
+        }
+      ],
       "bitacora": []
     }
   }
