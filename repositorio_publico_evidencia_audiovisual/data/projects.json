@@ -317,5 +317,41 @@
       ],
       "bitacora": []
     }
+  },
+  {
+    "id": "nog-31595995",
+    "nog": "31595995",
+    "snip": "375301",
+    "nombre": "AMPLIACION ESCUELA PRIMARIA, ALDEA BUENA VISTA, LA DEMOCRACIA, HUEHUETENANGO",
+    "entidad": "Municipalidad de La Democracia, Departamento de Huehuetenango",
+    "ubicacion": "Aldea Buena Vista, La Democracia, Huehuetenango, Guatemala",
+    "estado": "En ejecución",
+    "avance": "Por confirmar",
+    "actualizacion": "2026-12-16",
+    "contratista": "Ingenieria y Consultoria Majanain",
+    "contrato": "42-2024",
+    "fecha_contrato": "2026-09-11",
+    "numero_convenio": "161-2026",
+    "fecha_inicio_plazo": "2026-11-12",
+    "plazo_contractual": "6 meses calendario",
+    "fecha_fin_plazo": "Pendiente de confirmar",
+    "georreferencia": "15°37'54.13\"N, 91°54'15.14\"O",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "",
+          "tipo": "video_grabado"
+        }
+      ],
+      "bitacora": []
+    }
   }
 ]
