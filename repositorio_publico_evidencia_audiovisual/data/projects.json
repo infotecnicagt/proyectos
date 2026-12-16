@@ -60,7 +60,7 @@
           "id": "video-001",
           "fecha": "2026-12-08",
           "titulo": "Evidencia audiovisual del proyecto",
-          "url": "https://youtu.be/ele3h2aNAPU",
+          "url": "",
           "tipo": "video_grabado"
         },
         {
@@ -105,7 +105,7 @@
           "id": "video-001",
           "fecha": "2026-12-11",
           "titulo": "Evidencia audiovisual actual",
-          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "url": "",
           "tipo": "video_grabado"
         }
       ],
@@ -135,7 +135,7 @@
           "id": "video-001",
           "fecha": "2026-12-11",
           "titulo": "Evidencia audiovisual actual",
-          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "url": "",
           "tipo": "video_grabado"
         }
       ],
@@ -170,7 +170,7 @@
           "id": "video-001",
           "fecha": "2026-12-11",
           "titulo": "Evidencia audiovisual actual",
-          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "url": "",
           "tipo": "video_grabado"
         }
       ],
@@ -205,7 +205,7 @@
           "id": "video-001",
           "fecha": "2026-12-11",
           "titulo": "Evidencia audiovisual actual",
-          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "url": "",
           "tipo": "video_grabado"
         }
       ],
@@ -233,14 +233,14 @@
       "transmision": {
         "estado": "inactivo",
         "plataforma": "YouTube",
-        "url_en_vivo": "https://youtu.be/tFNYRgtU9C0"
+        "url_en_vivo": ""
       },
       "videos": [
         {
           "id": "video-001",
           "fecha": "2026-12-11",
           "titulo": "Evidencia audiovisual actual",
-          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "url": "https://youtu.be/tFNYRgtU9C0",
           "tipo": "video_grabado"
         }
       ],
@@ -275,7 +275,7 @@
           "id": "video-001",
           "fecha": "2026-12-11",
           "titulo": "Evidencia audiovisual actual",
-          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "url": "",
           "tipo": "video_grabado"
         }
       ],
@@ -311,7 +311,7 @@
           "id": "video-001",
           "fecha": "2026-12-11",
           "titulo": "Evidencia audiovisual actual",
-          "url": "https://www.youtube.com/watch?v=rvYgOdUvswI",
+          "url": "",
           "tipo": "video_grabado"
         }
       ],
