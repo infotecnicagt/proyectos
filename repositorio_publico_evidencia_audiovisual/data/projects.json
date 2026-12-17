@@ -352,6 +352,38 @@
         }
       ],
       "bitacora": []
+      
+    }
+  },
+  {
+    "id": "nog-29799023",
+    "nog": "29799023",
+    "snip": "367817",
+    "nombre": "MEJORAMIENTO CALLE 15A AVENIDA ENTRE 7A. CALLE Y 9A. CALLE ZONA 3 CANTON SAN ANTONIO SAN MARCOS, SAN MARCOS",
+    "entidad": "Municipalidad de San Marcos",
+    "ubicacion": "15A AVENIDA ENTRE 7A. CALLE Y 9A. CALLE ZONA 3 CANTON SAN ANTONIO SAN MARCOS, SAN MARCOS",
+    "estado": "En ejecución",
+    "avance": "Finalizando",
+    "contratista": "COPREM",
+    "contrato": "016-2026",
+    "fecha_contrato": "2026-05-22",
+    "convenio": "Financiamiento fondos propios",
+    "acta_inicio": "018-2026",
+    "fecha_acta_inicio": "2026-06-05",
+    "ampliacion_plazo": "Addendum 016-2026 de fecha 06-11-2026",
+    "actualizacion": "2026-12-17",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      "videos": [],
+      "bitacora": []
+    }
+  }
+]
+
     }
   }
 ]
