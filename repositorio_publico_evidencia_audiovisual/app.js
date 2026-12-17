@@ -8,6 +8,7 @@ const dialogContent = document.getElementById("dialog-content");
 
 let projects = [];
 
+// Escapa caracteres especiales para proteger el HTML.
 function esc(value = "") {
   return String(value).replace(/[&<>"']/g, c => ({
     "&": "&amp;",
@@ -18,6 +19,7 @@ function esc(value = "") {
   }[c]));
 }
 
+// Identifica el código de un video de YouTube.
 function videoId(url = "") {
   try {
     const u = new URL(url);
@@ -37,14 +39,12 @@ function videoId(url = "") {
   return "";
 }
 
-// Genera el enlace individual de cada proyecto usando su NOG.
+// Genera siempre el enlace público individual del proyecto.
 function projectUrl(p) {
-  const url = new URL(window.location.href);
-  url.searchParams.set("nog", p.nog);
-  url.hash = "";
-  return url.toString();
+  return `https://proyectos.lemusw0303.workers.dev/?nog=${encodeURIComponent(p.nog)}`;
 }
 
+// Muestra los proyectos disponibles.
 function render() {
   const q = searchEl.value.trim().toLocaleLowerCase("es");
 
@@ -93,6 +93,7 @@ function render() {
   });
 }
 
+// Abre el expediente individual.
 function showProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
@@ -155,6 +156,7 @@ function showProject(id) {
     </div>
   `).join("");
 
+  // Genera la dirección pública fija del proyecto.
   const enlace = projectUrl(p);
 
   dialogContent.innerHTML = `
@@ -210,7 +212,7 @@ function showProject(id) {
       </div>
 
       <div class="detail">
-        <small>Última actualización</small>${esc(p.actualizacion || "11-12-2026")}
+        <small>Última actualización</small>${esc(p.actualizacion || "No indicada")}
       </div>
     </div>
 
@@ -276,6 +278,7 @@ function showProject(id) {
 
   dialog.showModal();
 
+  // Permite copiar y compartir el enlace público.
   document.getElementById("copy-project-link")
     .addEventListener("click", async () => {
       const input = document.getElementById("project-public-url");
@@ -286,12 +289,18 @@ function showProject(id) {
         button.textContent = "Enlace copiado";
       } catch (e) {
         input.select();
+        input.setSelectionRange(0, input.value.length);
+
         const copied = document.execCommand("copy");
-        button.textContent = copied ? "Enlace copiado" : "Copie el enlace manualmente";
+
+        button.textContent = copied
+          ? "Enlace copiado"
+          : "Copie el enlace manualmente";
       }
     });
 }
 
+// Cierra el expediente.
 function closeProject() {
   dialog.close();
 
@@ -307,8 +316,10 @@ dialog.addEventListener("click", e => {
   if (e.target === dialog) closeProject();
 });
 
+// Buscador.
 searchEl.addEventListener("input", render);
 
+// Limpiar búsqueda.
 document.getElementById("clear").addEventListener("click", () => {
   searchEl.value = "";
   render();
