@@ -381,5 +381,41 @@
       "videos": [],
       "bitacora": []
     }
+  },
+    {
+    "id": "nog-32354835",
+    "nog": "32354835",
+    "snip": "364027",
+    "nombre": "MEJORAMIENTO CAMINO RURAL SECTOR PARTE ALTA CASERIO TOJCHINA, SAN ANTONIO SACATEPEQUEZ, SAN MARCOS",
+    "entidad": "Municipalidad San Antonio Sacatepéquez, San Marcos",
+    "ubicacion": "Caserío Tojchina, San Antonio Sacatepéquez, San Marcos",
+    "estado": "En ejecución",
+    "avance": "26.12%",
+    "actualizacion": "2026-12-16",
+    "contratista": "Constructora EMMANUEL",
+    "contrato": "019-2026",
+    "fecha_contrato": "2026-12-11",
+    "convenio": "",
+    "fecha_fin_plazo": "2027-04-19",
+    "georreferencia": "14° 57’ 41.29’’ N, 91° 43’ 21.7’’ O",
+    "expediente": {
+      "transmision": {
+        "estado": "inactivo",
+        "plataforma": "YouTube",
+        "url_en_vivo": ""
+      },
+      },
+      "videos": [
+        {
+          "id": "video-001",
+          "fecha": "2026-12-11",
+          "titulo": "Evidencia audiovisual actual",
+          "url": "",
+          "tipo": "video_grabado"
+          }
+      ],
+      "videos": [],
+      "bitacora": []
+    }
   }
 ]
