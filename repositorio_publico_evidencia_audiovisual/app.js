@@ -39,9 +39,9 @@ function videoId(url = "") {
   return "";
 }
 
-// Genera siempre el enlace público individual del proyecto.
+// Genera el enlace público individual del proyecto con el dominio oficial.
 function projectUrl(p) {
-  return `https://proyectos.lemusw0303.workers.dev/?nog=${encodeURIComponent(p.nog)}`;
+  return `https://proyectos.infotecnicagt.org/?nog=${encodeURIComponent(p.nog)}`;
 }
 
 // Muestra los proyectos disponibles.
