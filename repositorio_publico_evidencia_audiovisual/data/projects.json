@@ -352,7 +352,6 @@
         }
       ],
       "bitacora": []
-      
     }
   },
   {
@@ -382,7 +381,7 @@
       "bitacora": []
     }
   },
-    {
+  {
     "id": "nog-32354835",
     "nog": "32354835",
     "snip": "364027",
@@ -404,7 +403,6 @@
         "plataforma": "YouTube",
         "url_en_vivo": ""
       },
-      },
       "videos": [
         {
           "id": "video-001",
@@ -412,9 +410,9 @@
           "titulo": "Evidencia audiovisual actual",
           "url": "https://youtu.be/-n_cQH6syxM",
           "tipo": "video_grabado"
-          }
+        }
       ],
-      "videos": [],
       "bitacora": []
     }
+  }
 ]
